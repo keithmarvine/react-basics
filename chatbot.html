@@ -1,0 +1,69 @@
+<!-- React is an external library that helps us create websites easier and faster. -->
+
+
+<!-- A Component-A piece of the website -->
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Chatbot</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <!-- React External libraries -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+
+    <!-- Babel External library -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function ChatInput() {
+            return (
+                <div>
+                    <input placeholder="Send a message to chatbot" size='30' />
+                    <button>Send</button>
+                </div>
+            );
+        }
+
+        function ChatMessage(props) {
+            const message = props.message;
+            const sender = props.sender;
+
+            if (sender === 'robot') {
+                return (
+                    <>
+                        <img src="./assets/chatbot.png" width="50" />
+                        {message}
+                    </>
+                );
+            }
+
+            return (
+                <>
+                    {message}
+                    <img src="./assets/user.png" width="50" />
+                </>
+            );
+        }
+
+        const app = (
+            <>
+                <ChatInput />
+                <ChatMessage message="hello chatbot" sender="user" />
+                <ChatMessage message="Hello! How can I help you?" sender="robot" />
+                <ChatMessage message="Can you give me today's date?" sender="user" />
+                <ChatMessage message="Today is October 22" sender="robot" />
+            </>
+        )
+
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(app);
+    </script>
+</body>
+
+</html>
